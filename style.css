@@ -71,7 +71,8 @@ h1,
 .missing-item strong,
 .quick-button,
 .quick-detail strong {
-  font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+  font-family: "STSongti-SC-Regular", "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, "Times New Roman", serif;
+  font-synthesis: none;
 }
 
 .title-row {
@@ -277,6 +278,7 @@ h1 {
 
 .chart-wrap {
   margin-top: 16px;
+  padding-inline: 4px;
   scroll-margin-top: 16px;
 }
 
@@ -292,7 +294,7 @@ h1 {
 .chart {
   display: block;
   width: 100%;
-  max-width: 440px;
+  max-width: 420px;
   height: auto;
   margin: 0 auto;
   overflow: visible;
@@ -319,46 +321,45 @@ h1 {
 .chart text {
   fill: var(--text);
   text-anchor: middle;
-  dominant-baseline: central;
   font-variant-numeric: tabular-nums;
 }
 
 .chart .vertex-star {
   fill: var(--red);
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 400;
 }
 
 .chart .main-number {
   fill: var(--accent);
-  font-size: 47px;
-  font-weight: 700;
+  font-size: 44px;
+  font-weight: 600;
 }
 
 .chart .chart-number {
-  font-size: 31px;
-  font-weight: 600;
+  font-size: 29px;
+  font-weight: 500;
 }
 
 .chart .outer-number {
-  font-size: 25px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 500;
 }
 
 .chart .side-number {
-  font-size: 23px;
-  font-weight: 600;
+  font-size: 19px;
+  font-weight: 500;
 }
 
 .chart .equals {
   fill: var(--dim);
-  font-size: 19px;
+  font-size: 16px;
   font-weight: 400;
 }
 
 .chart .raw-number {
   fill: var(--dim);
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 400;
 }
 
@@ -388,9 +389,9 @@ h1 {
 
 .four-item dd {
   margin: 0;
-  font-size: 26px;
-  font-weight: 600;
-  line-height: 32px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 30px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -414,9 +415,9 @@ h1 {
 }
 
 .joint-grid span {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 500;
-  line-height: 28px;
+  line-height: 26px;
   letter-spacing: .025em;
   font-variant-numeric: tabular-nums;
 }
