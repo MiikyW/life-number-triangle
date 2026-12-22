@@ -70,6 +70,18 @@
     }
   };
 
+  var NUMBER_ADVICE = {
+    1: '重要决定自己拍板，但拍板前先听一句不同意见',
+    2: '先把自己的需求说清楚，再去照顾别人',
+    3: '想法先写下来排个顺序，一次推进一件',
+    4: '保留你的计划，也给变化留一点弹性',
+    5: '新鲜感要有出口，承诺之前先给自己设个期限',
+    6: '帮忙之前先分清，这是不是你该扛的责任',
+    7: '想清楚之后要说出来，别只在心里打转',
+    8: '冲目标的同时也经营关系，赢事也要赢人',
+    9: '善良要有边界，先把自己照顾好再成全别人'
+  };
+
   var FLOW_YEAR_MEANINGS = {
     1: {
       word: '开局',
@@ -383,7 +395,8 @@
     strong.textContent = selectedQuick + ' · ' + item.word;
     quickDetail.appendChild(strong);
     quickDetail.appendChild(document.createTextNode(
-      ' ' + item.trait + '。过了头就是：' + item.shadow + '。'
+      ' ' + item.trait + '。过了头就是：' + item.shadow +
+      '。建议：' + NUMBER_ADVICE[selectedQuick] + '。'
     ));
   }
 
@@ -549,13 +562,16 @@
     readingList.innerHTML = '';
     readingList.appendChild(readingRow(result.O, '主性格',
       '别人最先看到的你，带着“' + main.word + '”的劲：' + main.trait +
-      '。要留意的是，' + main.shadow + '。'));
+      '。要留意的是，' + main.shadow + '。建议：' + NUMBER_ADVICE[result.O] + '。'));
     readingList.appendChild(readingRow(result.inner, '内心',
-      '没人看见的时候，你其实是“' + inner.word + '”那一面：' + inner.trait + '。'));
+      '没人看见的时候，你其实是“' + inner.word + '”那一面：' + inner.trait +
+      '。这一面不用藏，给它留一点自己的时间和空间。'));
     readingList.appendChild(readingRow(result.outerHeart, '外心',
-      '你在外人面前的样子偏“' + outer.word + '”：' + outer.trait + '。'));
+      '你在外人面前的样子偏“' + outer.word + '”：' + outer.trait +
+      '。人前这样没问题，累的时候记得切回真实的自己。'));
     readingList.appendChild(readingRow(result.subconscious, '潜意识',
-      '遇到事的第一反应带着“' + subconscious.word + '”：' + subconscious.trait + '。'));
+      '遇到事的第一反应带着“' + subconscious.word + '”：' + subconscious.trait +
+      '。第一反应不一定是对的，重要决定先停三秒再行动。'));
     readingList.appendChild(readingRow(result.late, '晚年',
       '后半程的底色是' + result.late + '，' + lateWords +
       '这几样会越来越明显，日子过得顺不顺，多半看能不能把它们用在正地方。'));

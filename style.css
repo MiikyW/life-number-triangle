@@ -483,7 +483,8 @@ h1 {
   line-height: 28px;
 }
 
-.flow-help {
+.flow-help,
+.section-help {
   margin: 6px 0 0;
   color: var(--dim);
   font-size: 14px;
