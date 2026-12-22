@@ -71,7 +71,8 @@ h1,
 .missing-item strong,
 .quick-button,
 .quick-detail strong,
-.flow-year-number {
+.flow-year-number,
+.joint-code-value {
   font-family: "STSongti-SC-Regular", "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, "Times New Roman", serif;
   font-synthesis: none;
 }
@@ -481,6 +482,58 @@ h1 {
   margin: 0;
   font-size: 15px;
   line-height: 28px;
+}
+
+.joint-summary {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 28px;
+}
+
+.joint-code-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.joint-code-button {
+  display: grid;
+  gap: 2px;
+  min-height: 56px;
+  padding: 8px 2px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--text);
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.joint-code-button:hover { border-color: var(--accent); }
+
+.joint-code-button.selected {
+  border-color: var(--accent);
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.joint-code-value {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .08em;
+}
+
+.joint-code-label {
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.joint-detail {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0 4px;
 }
 
 .flow-help,

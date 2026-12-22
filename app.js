@@ -164,6 +164,9 @@
   var missingContent = $('missing-content');
   var quickGrid = $('quick-grid');
   var quickDetail = $('quick-detail');
+  var jointSummary = $('joint-summary');
+  var jointCodeGrid = $('joint-code-grid');
+  var jointDetail = $('joint-detail');
   var flowYears = $('flow-years');
   var flowDetail = $('flow-detail');
 
@@ -172,6 +175,7 @@
   var result = null;
   var selectedQuick = null;
   var selectedFlowYear = null;
+  var selectedJoint = 2;
 
   function formatDigits(value) {
     if (value.length <= 4) return value;
@@ -327,6 +331,127 @@
     row.appendChild(side);
     row.appendChild(textElement);
     return row;
+  }
+
+  var JOINT_LABELS = [
+    '左下·根基', '右下·底色', '中央·主性格',
+    '左侧·过程', '左侧·根基', '左外·21–40岁',
+    '上方·过程', '上方·根基', '上外·41–60岁',
+    '右侧·过程', '右侧·根基', '右外·61岁后'
+  ];
+
+  function renderJointCodes() {
+    jointSummary.innerHTML = '';
+    jointCodeGrid.innerHTML = '';
+    jointDetail.innerHTML = '';
+    if (!result) return;
+
+    var counts = {};
+    var codeCounts = {};
+    result.joints.forEach(function (code) {
+      codeCounts[code] = (codeCounts[code] || 0) + 1;
+      code.split('').forEach(function (digit) {
+        counts[digit] = (counts[digit] || 0) + 1;
+      });
+    });
+
+    var ranked = Object.keys(counts).sort(function (a, b) {
+      return counts[b] - counts[a] || Number(a) - Number(b);
+    });
+    var top = ranked.slice(0, 2);
+    var repeated = Object.keys(codeCounts).filter(function (code) {
+      return codeCounts[code] > 1;
+    });
+
+    var summaryText = '12 组联合码里，出现最多的是 ' +
+      top.map(function (digit) {
+        return digit + ' 号（' + meaning(Number(digit)).word + '，' + counts[digit] + ' 次）';
+      }).join('和 ') +
+      '，这是你性格里最突出的优势底色：' +
+      top.map(function (digit) { return meaning(Number(digit)).trait; }).join('；') + '。';
+    if (repeated.length) {
+      summaryText += '联合码 ' + repeated.join('、') +
+        ' 重复出现，这几组特质会被放大，是你身上最容易被别人记住的地方。';
+    }
+    jointSummary.textContent = summaryText;
+
+    result.joints.forEach(function (code, index) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'joint-code-button' + (index === selectedJoint ? ' selected' : '');
+      button.setAttribute('aria-pressed', String(index === selectedJoint));
+      button.setAttribute('aria-label', '联合码' + code + '，' + JOINT_LABELS[index]);
+
+      var value = document.createElement('span');
+      value.className = 'joint-code-value';
+      value.textContent = code;
+
+      var label = document.createElement('span');
+      label.className = 'joint-code-label';
+      label.textContent = JOINT_LABELS[index];
+
+      button.appendChild(value);
+      button.appendChild(label);
+      button.addEventListener('click', function () {
+        selectedJoint = index;
+        renderJointCodes();
+      });
+      jointCodeGrid.appendChild(button);
+    });
+
+    var code = result.joints[selectedJoint];
+    var a = Number(code[0]);
+    var b = Number(code[1]);
+    var c = Number(code[2]);
+    var elements = window.LifeNumber.numberElements;
+
+    var side = document.createElement('div');
+    side.className = 'reading-side';
+
+    var valueElement = document.createElement('div');
+    valueElement.className = 'reading-value';
+    valueElement.textContent = code;
+
+    var labelElement = document.createElement('div');
+    labelElement.className = 'reading-label';
+    labelElement.textContent = JOINT_LABELS[selectedJoint];
+
+    side.appendChild(valueElement);
+    side.appendChild(labelElement);
+
+    var textElement = document.createElement('div');
+    textElement.className = 'flow-text';
+
+    var strength = document.createElement('p');
+    var strengthStrong = document.createElement('strong');
+    strengthStrong.textContent = '优势：';
+    strength.appendChild(strengthStrong);
+    strength.appendChild(document.createTextNode(
+      (a === b
+        ? '两个 ' + a + ' 号（' + meaning(a).word + '）叠在一起，这份特质加倍，'
+        : a + ' 号的“' + meaning(a).word + '”加上 ' + b + ' 号的“' + meaning(b).word + '”，') +
+      '最后落在 ' + c + ' 号的“' + meaning(c).word + '”上：' + meaning(c).trait + '。' +
+      (c === result.O ? '这组直接指向你的主性格，是核心优势。' : '') +
+      (codeCounts[code] > 1 ? '这组联合码在三角形里出现 ' + codeCounts[code] + ' 次，会被放大。' : '')
+    ));
+
+    var elementLine = document.createElement('p');
+    elementLine.textContent = '五行上是' + elements[a] + '、' + elements[b] +
+      '合成' + elements[c] + '，做事时顺着“' + meaning(c).word + '”的劲走最省力。';
+
+    var watch = document.createElement('p');
+    var watchStrong = document.createElement('strong');
+    watchStrong.textContent = '留意：';
+    watch.appendChild(watchStrong);
+    watch.appendChild(document.createTextNode(
+      meaning(c).shadow + '。建议：' + NUMBER_ADVICE[c] + '。'));
+
+    textElement.appendChild(strength);
+    textElement.appendChild(elementLine);
+    textElement.appendChild(watch);
+
+    jointDetail.appendChild(side);
+    jointDetail.appendChild(textElement);
   }
 
   function renderMissing() {
@@ -576,6 +701,7 @@
       '后半程的底色是' + result.late + '，' + lateWords +
       '这几样会越来越明显，日子过得顺不顺，多半看能不能把它们用在正地方。'));
 
+    renderJointCodes();
     renderMissing();
     renderQuick();
   }
@@ -591,6 +717,7 @@
     result = null;
     selectedQuick = null;
     selectedFlowYear = null;
+    selectedJoint = 2;
     setError('');
     updateInput();
     renderAll();
@@ -659,6 +786,7 @@
     result = window.LifeNumber.compute(birthDate);
     selectedQuick = result.O;
     selectedFlowYear = null;
+    selectedJoint = 2;
     renderAll();
     chartDate.textContent = dateText;
     chartDate.hidden = false;

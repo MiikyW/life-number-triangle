@@ -7,7 +7,7 @@
   <meta name="description" content="输入生日，算出你的生命数字三角形。">
   <meta name="theme-color" content="#101a30">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="stylesheet" href="style.css?v=20261222g">
+  <link rel="stylesheet" href="style.css?v=20261222h">
 </head>
 <body>
   <main class="page">
@@ -122,6 +122,12 @@
       <p class="section-help">先看懂自己的三角形，再看流年。主性格是别人最先看到的你，内心是没人看见时的你，外心是你在外人面前的样子，潜意识是遇到事的第一反应，晚年是后半程的底色。</p>
       <div id="reading-list"></div>
 
+      <h2 class="section-title">联合码看性格优势</h2>
+      <p class="section-help">三角形里一共 12 组联合码，每组前两个数字是成因、第三个数字是结果。出现次数多的数字和重复的联合码，就是你性格里被放大的优势。点一组看它的解读。</p>
+      <p id="joint-summary" class="joint-summary"></p>
+      <div id="joint-code-grid" class="joint-code-grid" role="group" aria-label="选择联合码"></div>
+      <div id="joint-detail" class="joint-detail" aria-live="polite"></div>
+
       <h2 class="section-title">缺数</h2>
       <div id="missing-content"></div>
 
@@ -139,7 +145,7 @@
     <p class="disclaimer">数字解读是民间玩法，仅供娱乐参考，别拿它做重要决定。</p>
   </main>
 
-  <script src="core.js?v=20261222g"></script>
-  <script src="app.js?v=20261222g"></script>
+  <script src="core.js?v=20261222h"></script>
+  <script src="app.js?v=20261222h"></script>
 </body>
 </html>
