@@ -70,7 +70,8 @@ h1,
 .missing-number,
 .missing-item strong,
 .quick-button,
-.quick-detail strong {
+.quick-detail strong,
+.flow-year-number {
   font-family: "STSongti-SC-Regular", "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, "Times New Roman", serif;
   font-synthesis: none;
 }
@@ -480,6 +481,78 @@ h1 {
   margin: 0;
   font-size: 15px;
   line-height: 28px;
+}
+
+.flow-help {
+  margin: 6px 0 0;
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.625;
+}
+
+.flow-years {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.flow-year-button {
+  display: grid;
+  gap: 2px;
+  min-height: 56px;
+  padding: 8px 2px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--text);
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.flow-year-button:hover { border-color: var(--accent); }
+
+.flow-year-button.selected {
+  border-color: var(--accent);
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.flow-year-label {
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.flow-year-number {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.flow-detail {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0 4px;
+}
+
+.flow-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.flow-text p {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 28px;
+}
+
+.flow-text p:last-child { margin-bottom: 0; }
+
+.flow-text .flow-formula {
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.625;
 }
 
 .missing-none,

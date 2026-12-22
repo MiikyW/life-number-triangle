@@ -70,6 +70,63 @@
     }
   };
 
+  var FLOW_YEAR_MEANINGS = {
+    1: {
+      word: '开局',
+      theme: '九年一轮的头一年，适合起头、定方向，把想了很久的事真正推起来。',
+      focus: '主动争取、开始新项目、为自己做决定',
+      watch: '别只开局不收尾，也别什么都自己扛、不听劝'
+    },
+    2: {
+      word: '配合',
+      theme: '节奏慢下来的一年，重心在关系和合作，很多事要靠耐心磨出来。',
+      focus: '谈合作、修复关系、把细节慢慢对齐',
+      watch: '别为了怕冲突一直退让，重要的事要说清楚'
+    },
+    3: {
+      word: '表达',
+      theme: '人气和表达欲都旺的一年，适合露面、创作、把想法说出来。',
+      focus: '社交、创作、学习新东西、拓展圈子',
+      watch: '兴趣容易太散，花钱和承诺之前先想一想'
+    },
+    4: {
+      word: '打地基',
+      theme: '踏实干活的一年，适合整理秩序、补基本功，把地基打牢。',
+      focus: '财务规划、健康习惯、工作流程、长期投入',
+      watch: '别把自己绷太紧，也别因为怕变化错过调整的机会'
+    },
+    5: {
+      word: '变化',
+      theme: '变动多的一年，环境、方向或节奏都可能换一换，灵活的人占便宜。',
+      focus: '尝试新机会、旅行、学习、调整生活方式',
+      watch: '大决定别冲动，辞职、借钱、重仓之前留个缓冲'
+    },
+    6: {
+      word: '担当',
+      theme: '家庭和责任浮上来的一年，很多事需要你出面扛，也适合把关系安顿好。',
+      focus: '陪家人、处理家事、修复关系、承担该承担的',
+      watch: '别什么都包揽，付出和边界要一起谈'
+    },
+    7: {
+      word: '沉潜',
+      theme: '向内走的一年，适合读书、复盘、想清楚，不必事事往外冲。',
+      focus: '学习、体检、独处思考、整理过去几年的账',
+      watch: '别钻牛角尖，也别用逃避代替真正的休息'
+    },
+    8: {
+      word: '收成',
+      theme: '前面几年的投入开始结算的一年，事业和钱的议题会比较突出。',
+      focus: '推进事业、谈钱谈条件、把成果落袋',
+      watch: '别贪快，也别把关系都过成输赢'
+    },
+    9: {
+      word: '收尾',
+      theme: '一轮的最后一年，适合清理、放下、把旧事做个了结，给下个开局腾地方。',
+      focus: '断舍离、结清旧账、做公益、原谅和告别',
+      watch: '别纠缠已经结束的事，心软也要有边界'
+    }
+  };
+
   function $(id) { return document.getElementById(id); }
   function meaning(n) { return MEANINGS[n] || MEANINGS[1]; }
 
@@ -95,11 +152,14 @@
   var missingContent = $('missing-content');
   var quickGrid = $('quick-grid');
   var quickDetail = $('quick-detail');
+  var flowYears = $('flow-years');
+  var flowDetail = $('flow-detail');
 
   var calendar = 'solar';
   var digits = '';
   var result = null;
   var selectedQuick = null;
+  var selectedFlowYear = null;
 
   function formatDigits(value) {
     if (value.length <= 4) return value;
@@ -327,6 +387,97 @@
     ));
   }
 
+  function renderFlow() {
+    flowYears.innerHTML = '';
+    flowDetail.innerHTML = '';
+    if (!result) return;
+
+    var currentYear = new Date().getFullYear();
+    if (!selectedFlowYear) selectedFlowYear = currentYear;
+
+    var years = window.LifeNumber.personalYears(result.date, currentYear, 5);
+    var selected = null;
+
+    years.forEach(function (item) {
+      if (item.year === selectedFlowYear) selected = item;
+
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'flow-year-button' +
+        (item.year === selectedFlowYear ? ' selected' : '');
+      button.setAttribute('aria-pressed', String(item.year === selectedFlowYear));
+      button.setAttribute('aria-label',
+        item.year + '年，流年数' + item.number +
+        (item.year === currentYear ? '，今年' : ''));
+
+      var yearLabel = document.createElement('span');
+      yearLabel.className = 'flow-year-label';
+      yearLabel.textContent = item.year === currentYear ? item.year + ' 今年' : item.year;
+
+      var numberLabel = document.createElement('span');
+      numberLabel.className = 'flow-year-number';
+      numberLabel.textContent = '流年 ' + item.number;
+
+      button.appendChild(yearLabel);
+      button.appendChild(numberLabel);
+      button.addEventListener('click', function () {
+        selectedFlowYear = item.year;
+        renderFlow();
+      });
+      flowYears.appendChild(button);
+    });
+
+    if (!selected) selected = years[0];
+    var item = FLOW_YEAR_MEANINGS[selected.number];
+
+    var side = document.createElement('div');
+    side.className = 'reading-side';
+
+    var valueElement = document.createElement('div');
+    valueElement.className = 'reading-value';
+    valueElement.textContent = selected.number;
+
+    var labelElement = document.createElement('div');
+    labelElement.className = 'reading-label';
+    labelElement.textContent = selected.year + ' · ' + item.word;
+
+    side.appendChild(valueElement);
+    side.appendChild(labelElement);
+
+    var textElement = document.createElement('div');
+    textElement.className = 'flow-text';
+
+    var theme = document.createElement('p');
+    theme.textContent = item.theme;
+
+    var focus = document.createElement('p');
+    var focusStrong = document.createElement('strong');
+    focusStrong.textContent = '适合：';
+    focus.appendChild(focusStrong);
+    focus.appendChild(document.createTextNode(item.focus + '。'));
+
+    var watch = document.createElement('p');
+    var watchStrong = document.createElement('strong');
+    watchStrong.textContent = '留意：';
+    watch.appendChild(watchStrong);
+    watch.appendChild(document.createTextNode(item.watch + '。'));
+
+    var formula = document.createElement('p');
+    formula.className = 'flow-formula';
+    formula.textContent = '算法：出生月归约 ' + selected.monthPart +
+      ' + 出生日归约 ' + selected.dayPart +
+      ' + ' + selected.year + ' 年归约 ' + selected.yearPart +
+      '，再归约得 ' + selected.number + '。';
+
+    textElement.appendChild(theme);
+    textElement.appendChild(focus);
+    textElement.appendChild(watch);
+    textElement.appendChild(formula);
+
+    flowDetail.appendChild(side);
+    flowDetail.appendChild(textElement);
+  }
+
   function renderReadings() {
     if (!result) {
       readings.hidden = true;
@@ -340,6 +491,8 @@
       '41–60 岁', '上边', '' + result.s + result.t + result.u, result.u);
     $('age-right').innerHTML = ageHtml(
       '61 岁后', '右边', '' + result.v + result.w + result.x, result.x);
+
+    renderFlow();
 
     var main = meaning(result.O);
     var inner = meaning(result.inner);
@@ -377,6 +530,7 @@
     digits = '';
     result = null;
     selectedQuick = null;
+    selectedFlowYear = null;
     setError('');
     updateInput();
     renderAll();
@@ -444,6 +598,7 @@
     setError('');
     result = window.LifeNumber.compute(birthDate);
     selectedQuick = result.O;
+    selectedFlowYear = new Date().getFullYear();
     renderAll();
     chartDate.textContent = dateText;
     chartDate.hidden = false;

@@ -7,7 +7,7 @@
   <meta name="description" content="输入生日，算出你的生命数字三角形。">
   <meta name="theme-color" content="#101a30">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="stylesheet" href="style.css?v=20261222b">
+  <link rel="stylesheet" href="style.css?v=20261222c">
 </head>
 <body>
   <main class="page">
@@ -118,6 +118,11 @@
         <p id="age-right"></p>
       </div>
 
+      <h2 class="section-title">流年运势</h2>
+      <p class="flow-help">流年数是出生月加出生日再加当年年份，归约到个位数。按公历走，1 月 1 日换年，九年一轮。点年份看那一年的主题。</p>
+      <div id="flow-years" class="flow-years" role="group" aria-label="选择流年年份"></div>
+      <div id="flow-detail" class="flow-detail" aria-live="polite"></div>
+
       <h2 class="section-title">这几个数字怎么看</h2>
       <div id="reading-list"></div>
 
@@ -133,7 +138,7 @@
     <p class="disclaimer">数字解读是民间玩法，仅供娱乐参考，别拿它做重要决定。</p>
   </main>
 
-  <script src="core.js?v=20261222b"></script>
-  <script src="app.js?v=20261222b"></script>
+  <script src="core.js?v=20261222c"></script>
+  <script src="app.js?v=20261222c"></script>
 </body>
 </html>

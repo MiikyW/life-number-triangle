@@ -132,6 +132,37 @@
     };
   }
 
+  // 流年数：出生月 + 出生日 + 当年年份，各自归约后相加再归约。
+  // 按公历年份走，1 月 1 日换年，九年一轮。出生年份不参与计算。
+  function personalYear(dateStr, year) {
+    var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || '');
+    if (!match) throw new Error('日期格式不对');
+
+    var targetYear = Math.trunc(Number(year));
+    if (!targetYear) throw new Error('年份不对');
+
+    var monthPart = reduceNumber(Number(match[2]));
+    var dayPart = reduceNumber(Number(match[3]));
+    var yearPart = reduceNumber(targetYear);
+
+    return {
+      year: targetYear,
+      number: reduceNumber(monthPart + dayPart + yearPart),
+      monthPart: monthPart,
+      dayPart: dayPart,
+      yearPart: yearPart
+    };
+  }
+
+  function personalYears(dateStr, startYear, count) {
+    var years = [];
+    var total = Math.max(1, Math.trunc(Number(count)) || 1);
+    for (var i = 0; i < total; i += 1) {
+      years.push(personalYear(dateStr, Number(startYear) + i));
+    }
+    return years;
+  }
+
   function chineseCalendarFormatter() {
     try {
       return new Intl.DateTimeFormat('zh-CN-u-ca-chinese', {
@@ -197,6 +228,8 @@
   var api = {
     reduceNumber: reduceNumber,
     compute: compute,
+    personalYear: personalYear,
+    personalYears: personalYears,
     isValidSolarDate: isValidSolarDate,
     lunarToSolar: lunarToSolar,
     solarToLunarText: solarToLunarText,
