@@ -387,6 +387,40 @@
     ));
   }
 
+  function flowRelationText(mainNumber, flowNumber) {
+    var relation = window.LifeNumber.flowRelation(mainNumber, flowNumber);
+    var main = meaning(mainNumber);
+    var flow = FLOW_YEAR_MEANINGS[flowNumber];
+    var opening = '你是 ' + mainNumber + ' 号主性格（' + main.word + '，属' +
+      relation.mainElement + '），' + selectedFlowYearText(flowNumber, flow) +
+      '（属' + relation.flowElement + '）。';
+
+    switch (relation.type) {
+      case 'same-number':
+        return opening + '流年和主性格同号，本性会被放大：' + main.trait +
+          '，这一年顺着自己的性子走反而顺；但短板也会更明显，要留意' + main.shadow + '。';
+      case 'same-element':
+        return opening + '两个数字同属' + relation.mainElement +
+          '，是同频的一年，流年的主题和你的性子合得来，做事比较顺，也容易遇到合拍的人。';
+      case 'flow-generates-main':
+        return opening + '流年' + relation.flowElement + '生你的' + relation.mainElement +
+          '，外部环境在滋养你，容易有人帮、有机会找上门。这一年适合顺势借力，别什么都自己扛。';
+      case 'main-generates-flow':
+        return opening + '你的' + relation.mainElement + '生流年' + relation.flowElement +
+          '，这一年多半是你在付出和耕耘，回报来得慢一点。适合播种打基础，但要留力气，别把自己透支。';
+      case 'flow-controls-main':
+        return opening + '流年' + relation.flowElement + '克你的' + relation.mainElement +
+          '，这一年压力感会比较明显，外面的规则和变化会推着你走。稳住节奏，重要决定留个缓冲，磨过去就是成长。';
+      default:
+        return opening + '你的' + relation.mainElement + '克流年' + relation.flowElement +
+          '，局面比较能由你掌控，适合主动推进、谈条件。只是别太强势，给身边的人留一点空间。';
+    }
+  }
+
+  function selectedFlowYearText(flowNumber, flow) {
+    return '走 ' + flowNumber + ' 号流年（' + flow.word + '）';
+  }
+
   function renderFlow() {
     flowYears.innerHTML = '';
     flowDetail.innerHTML = '';
@@ -471,7 +505,15 @@
       ' + ' + selected.year + ' 年归约 ' + selected.yearPart +
       '，再归约得 ' + selected.number + '。';
 
+    var relation = document.createElement('p');
+    var relationStrong = document.createElement('strong');
+    relationStrong.textContent = '配合你的主性格：';
+    relation.appendChild(relationStrong);
+    relation.appendChild(document.createTextNode(
+      flowRelationText(result.O, selected.number)));
+
     textElement.appendChild(theme);
+    textElement.appendChild(relation);
     textElement.appendChild(focus);
     textElement.appendChild(watch);
     textElement.appendChild(formula);

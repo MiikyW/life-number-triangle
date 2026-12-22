@@ -184,6 +184,41 @@
     return result;
   }
 
+  // 数字五行（河图）：1、6 属水，2、7 属火，3、8 属木，4、9 属金，5 属土。
+  var NUMBER_ELEMENTS = {
+    1: '水', 6: '水',
+    2: '火', 7: '火',
+    3: '木', 8: '木',
+    4: '金', 9: '金',
+    5: '土'
+  };
+
+  var ELEMENT_GENERATES = { '木': '火', '火': '土', '土': '金', '金': '水', '水': '木' };
+  var ELEMENT_CONTROLS = { '木': '土', '土': '水', '水': '火', '火': '金', '金': '木' };
+
+  // 流年要配合主性格看：按五行生克判断这一年对这个人的基调。
+  function flowRelation(mainNumber, flowNumber) {
+    var mainElement = NUMBER_ELEMENTS[mainNumber];
+    var flowElement = NUMBER_ELEMENTS[flowNumber];
+    if (!mainElement || !flowElement) throw new Error('数字不对');
+
+    var type;
+    if (mainNumber === flowNumber) type = 'same-number';
+    else if (mainElement === flowElement) type = 'same-element';
+    else if (ELEMENT_GENERATES[flowElement] === mainElement) type = 'flow-generates-main';
+    else if (ELEMENT_GENERATES[mainElement] === flowElement) type = 'main-generates-flow';
+    else if (ELEMENT_CONTROLS[flowElement] === mainElement) type = 'flow-controls-main';
+    else type = 'main-controls-flow';
+
+    return {
+      type: type,
+      mainNumber: mainNumber,
+      flowNumber: flowNumber,
+      mainElement: mainElement,
+      flowElement: flowElement
+    };
+  }
+
   function personalYears(dateStr, startYear, count) {
     var years = [];
     var total = Math.max(1, Math.trunc(Number(count)) || 1);
@@ -263,6 +298,8 @@
     personalYearForDate: personalYearForDate,
     flowYearForDate: flowYearForDate,
     flowYearPeriod: flowYearPeriod,
+    flowRelation: flowRelation,
+    numberElements: Object.assign({}, NUMBER_ELEMENTS),
     isValidSolarDate: isValidSolarDate,
     lunarToSolar: lunarToSolar,
     solarToLunarText: solarToLunarText,
