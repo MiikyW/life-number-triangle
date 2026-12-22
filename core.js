@@ -132,8 +132,9 @@
     };
   }
 
-  // 流年数：出生月 + 出生日 + 当年年份，各自归约后相加再归约。
-  // 按公历年份走，1 月 1 日换年，九年一轮。出生年份不参与计算。
+  // 流年数：出生月 + 出生日 + 流年年份，各自归约后相加再归约，九年一轮。
+  // 出生年份不参与计算。每年 10 月 1 日起换到下一年的流年：
+  // 例如 2026 年 10 月 1 日至 2027 年 9 月 30 日，走的是 2027 年的流年。
   function personalYear(dateStr, year) {
     var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || '');
     if (!match) throw new Error('日期格式不对');
@@ -150,8 +151,37 @@
       number: reduceNumber(monthPart + dayPart + yearPart),
       monthPart: monthPart,
       dayPart: dayPart,
-      yearPart: yearPart
+      yearPart: yearPart,
+      periodStart: (targetYear - 1) + '-10-01',
+      periodEnd: targetYear + '-09-30'
     };
+  }
+
+  // 某个日期当前走的是哪一年的流年：10 月 1 日起算下一年。
+  function flowYearForDate(onDateStr) {
+    var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(onDateStr || '');
+    if (!match) throw new Error('日期格式不对');
+    var year = Number(match[1]);
+    var month = Number(match[2]);
+    return month >= 10 ? year + 1 : year;
+  }
+
+  // 某一年流年的起止：上一年 10 月 1 日到当年 9 月 30 日。
+  function flowYearPeriod(year) {
+    var targetYear = Math.trunc(Number(year));
+    return {
+      year: targetYear,
+      start: (targetYear - 1) + '-10-01',
+      end: targetYear + '-09-30'
+    };
+  }
+
+  function personalYearForDate(dateStr, onDateStr) {
+    var result = personalYear(dateStr, flowYearForDate(onDateStr));
+    var period = flowYearPeriod(result.year);
+    result.periodStart = period.start;
+    result.periodEnd = period.end;
+    return result;
   }
 
   function personalYears(dateStr, startYear, count) {
@@ -230,6 +260,9 @@
     compute: compute,
     personalYear: personalYear,
     personalYears: personalYears,
+    personalYearForDate: personalYearForDate,
+    flowYearForDate: flowYearForDate,
+    flowYearPeriod: flowYearPeriod,
     isValidSolarDate: isValidSolarDate,
     lunarToSolar: lunarToSolar,
     solarToLunarText: solarToLunarText,

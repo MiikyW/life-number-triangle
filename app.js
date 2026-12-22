@@ -392,10 +392,10 @@
     flowDetail.innerHTML = '';
     if (!result) return;
 
-    var currentYear = new Date().getFullYear();
-    if (!selectedFlowYear) selectedFlowYear = currentYear;
+    var currentFlowYear = window.LifeNumber.flowYearForDate(todayString());
+    if (!selectedFlowYear) selectedFlowYear = currentFlowYear;
 
-    var years = window.LifeNumber.personalYears(result.date, currentYear, 5);
+    var years = window.LifeNumber.personalYears(result.date, currentFlowYear, 5);
     var selected = null;
 
     years.forEach(function (item) {
@@ -408,11 +408,11 @@
       button.setAttribute('aria-pressed', String(item.year === selectedFlowYear));
       button.setAttribute('aria-label',
         item.year + '年，流年数' + item.number +
-        (item.year === currentYear ? '，今年' : ''));
+        (item.year === currentFlowYear ? '，当前流年' : ''));
 
       var yearLabel = document.createElement('span');
       yearLabel.className = 'flow-year-label';
-      yearLabel.textContent = item.year === currentYear ? item.year + ' 今年' : item.year;
+      yearLabel.textContent = item.year === currentFlowYear ? item.year + ' 当前' : item.year;
 
       var numberLabel = document.createElement('span');
       numberLabel.className = 'flow-year-number';
@@ -464,7 +464,9 @@
 
     var formula = document.createElement('p');
     formula.className = 'flow-formula';
-    formula.textContent = '算法：出生月归约 ' + selected.monthPart +
+    formula.textContent = '运势期：' + selected.periodStart.replace(/-/g, '/') +
+      ' 至 ' + selected.periodEnd.replace(/-/g, '/') +
+      '（每年 10 月 1 日换流年）。算法：出生月归约 ' + selected.monthPart +
       ' + 出生日归约 ' + selected.dayPart +
       ' + ' + selected.year + ' 年归约 ' + selected.yearPart +
       '，再归约得 ' + selected.number + '。';
@@ -598,7 +600,7 @@
     setError('');
     result = window.LifeNumber.compute(birthDate);
     selectedQuick = result.O;
-    selectedFlowYear = new Date().getFullYear();
+    selectedFlowYear = null;
     renderAll();
     chartDate.textContent = dateText;
     chartDate.hidden = false;
